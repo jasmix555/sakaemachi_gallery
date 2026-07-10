@@ -1,0 +1,318 @@
+@charset "UTF-8";
+@use "@/styles/mixin" as *;
+
+.page {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: min(getVw(28, 1200), 28px) var(--gutter) var(--section-y);
+
+  @include mq(medium) {
+    padding: getVw(32) var(--gutter) var(--section-y);
+  }
+}
+
+.missing {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: min(getVw(140, 1200), 140px) var(--gutter);
+  text-align: center;
+
+  @include mq(medium) {
+    padding: getVw(128) var(--gutter);
+  }
+
+  &__title {
+    font-family: var(--ff-mincho);
+    font-size: var(--fs-h3);
+    margin-bottom: min(getVw(24, 1200), 24px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(48);
+    }
+  }
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: min(getVw(8, 1200), 8px);
+  font-size: var(--fs-small);
+  color: var(--c-sumi-soft);
+  margin-bottom: min(getVw(20, 1200), 20px);
+  flex-wrap: wrap;
+
+  @include mq(medium) {
+    gap: getVw(16);
+    margin-bottom: getVw(40);
+  }
+
+  a:hover {
+    color: var(--c-shu);
+  }
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: min(getVw(48, 1200), 48px);
+  align-items: start;
+  margin-bottom: min(getVw(72, 1200), 72px);
+
+  @include mq(medium) {
+    grid-template-columns: 1fr;
+    gap: getVw(48);
+    margin-bottom: getVw(80);
+  }
+}
+
+.media {
+  position: sticky;
+  top: calc(var(--header-h) + min(getVw(20, 1200), 20px));
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--c-washi-deep);
+
+  @include mq(medium) {
+    position: static; // static ignores the sticky `top` offset (relative would keep shifting it down)
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__sold {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: min(getVw(24, 1200), 24px);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #fff;
+    background: rgba(26, 26, 26, 0.5);
+
+    @include mq(medium) {
+      font-size: getVw(44);
+    }
+  }
+}
+
+.info {
+  &__cat {
+    font-size: var(--fs-small);
+    letter-spacing: 0.1em;
+    color: var(--c-indigo);
+    margin-bottom: min(getVw(8, 1200), 8px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(16);
+    }
+  }
+
+  &__name {
+    font-family: var(--ff-mincho);
+    font-weight: 700;
+    font-size: min(getVw(36, 1200), 36px);
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+    margin-bottom: min(getVw(16, 1200), 16px);
+
+    @include mq(medium) {
+      font-size: getVw(48);
+      margin-bottom: getVw(28);
+    }
+  }
+
+  &__price {
+    font-family: var(--ff-mincho);
+    font-weight: 700;
+    font-size: min(getVw(36, 1200), 36px);
+    color: var(--c-sumi);
+    margin-bottom: min(getVw(12, 1200), 12px);
+
+    @include mq(medium) {
+      font-size: getVw(52);
+      margin-bottom: getVw(24);
+    }
+
+    span {
+      font-family: var(--ff-sans);
+      font-weight: 400;
+      font-size: var(--fs-small);
+      color: var(--c-sumi-soft);
+      margin-left: min(getVw(8, 1200), 8px);
+
+      @include mq(medium) {
+        margin-left: getVw(12);
+      }
+    }
+  }
+
+  &__stock {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    margin-bottom: min(getVw(20, 1200), 20px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(40);
+    }
+
+    &--in {
+      color: var(--c-ok);
+    }
+    &--out {
+      color: var(--c-shu);
+    }
+  }
+
+  &__desc {
+    font-size: var(--fs-body);
+    line-height: 2;
+    color: var(--c-sumi-soft);
+    padding-bottom: min(getVw(24, 1200), 24px);
+    border-bottom: 1px solid var(--c-line);
+    margin-bottom: min(getVw(24, 1200), 24px);
+
+    @include mq(medium) {
+      padding-bottom: getVw(48);
+      margin-bottom: getVw(48);
+    }
+  }
+}
+
+.buy {
+  display: flex;
+  gap: min(getVw(12, 1200), 12px);
+  align-items: stretch;
+  margin-bottom: min(getVw(12, 1200), 12px);
+
+  @include mq(medium) {
+    gap: getVw(24);
+    margin-bottom: getVw(24);
+  }
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+
+  &__btn {
+    width: var(--tap);
+    height: var(--tap);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: min(getVw(16, 1200), 16px);
+    color: var(--c-sumi);
+    background: var(--c-white);
+
+    @include mq(medium) {
+      font-size: getVw(32);
+    }
+
+    &:hover {
+      background: var(--c-washi-deep);
+    }
+  }
+
+  &__num {
+    min-width: min(getVw(48, 1200), 48px);
+    text-align: center;
+    font-size: var(--fs-lead);
+    font-weight: 700;
+
+    @include mq(medium) {
+      min-width: getVw(96);
+    }
+  }
+}
+
+.contactBtn {
+  margin-top: min(getVw(4, 1200), 4px);
+
+  @include mq(medium) {
+    margin-top: getVw(8);
+  }
+}
+
+/* Details */
+.details {
+  margin-bottom: min(getVw(72, 1200), 72px);
+
+  @include mq(medium) {
+    margin-bottom: getVw(80);
+  }
+
+  &__title {
+    font-family: var(--ff-mincho);
+    font-size: var(--fs-h3);
+    letter-spacing: 0.06em;
+    padding-bottom: min(getVw(16, 1200), 16px);
+    margin-bottom: min(getVw(8, 1200), 8px);
+    border-bottom: 2px solid var(--c-indigo);
+
+    @include mq(medium) {
+      padding-bottom: getVw(28);
+      margin-bottom: getVw(16);
+    }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: min(getVw(160, 1200), 160px) 1fr;
+    gap: min(getVw(16, 1200), 16px);
+    padding: min(getVw(16, 1200), 16px) min(getVw(4, 1200), 4px);
+    border-bottom: 1px solid var(--c-line);
+    font-size: var(--fs-body);
+
+    @include mq(medium) {
+      grid-template-columns: getVw(200) 1fr;
+      gap: getVw(32);
+      padding: getVw(32) getVw(8);
+    }
+
+    dt {
+      font-weight: 700;
+      color: var(--c-indigo);
+    }
+
+    dd {
+      margin: 0;
+      color: var(--c-sumi-soft);
+      line-height: 1.9;
+    }
+  }
+}
+
+/* Related */
+.related {
+  &__title {
+    font-family: var(--ff-mincho);
+    font-size: var(--fs-h3);
+    letter-spacing: 0.06em;
+    margin-bottom: min(getVw(20, 1200), 20px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(40);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: min(getVw(24, 1200), 24px);
+
+    @include mq(medium) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: getVw(24);
+    }
+  }
+}

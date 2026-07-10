@@ -1,0 +1,133 @@
+@charset "UTF-8";
+@use "@/styles/mixin" as *;
+
+.page {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: var(--section-y) var(--gutter);
+  display: grid;
+  gap: min(getVw(48, 1200), 48px);
+
+  @include mq(medium) {
+    gap: getVw(64);
+  }
+}
+
+.missing {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  text-align: center;
+  padding: min(getVw(140, 1200), 140px) var(--gutter);
+
+  @include mq(medium) {
+    padding: getVw(128) var(--gutter);
+  }
+
+  &__title {
+    font-family: var(--ff-mincho);
+    font-size: var(--fs-h3);
+    margin-bottom: min(getVw(24, 1200), 24px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(48);
+    }
+  }
+}
+
+.block {
+  &__heading {
+    font-family: var(--ff-mincho);
+    font-weight: 700;
+    font-size: var(--fs-h3);
+    letter-spacing: 0.06em;
+    padding-bottom: min(getVw(12, 1200), 12px);
+    margin-bottom: min(getVw(16, 1200), 16px);
+    border-bottom: 2px solid var(--c-indigo);
+
+    @include mq(medium) {
+      padding-bottom: getVw(24);
+      margin-bottom: getVw(32);
+    }
+  }
+
+  &__para {
+    font-size: var(--fs-body);
+    line-height: 2;
+    color: var(--c-sumi-soft);
+
+    & + & {
+      margin-top: min(getVw(12, 1200), 12px);
+
+      @include mq(medium) {
+        margin-top: getVw(24);
+      }
+    }
+  }
+}
+
+.rows {
+  border-top: 1px solid var(--c-line);
+
+  &__row {
+    display: grid;
+    grid-template-columns: min(getVw(200, 1200), 200px) 1fr;
+    gap: min(getVw(20, 1200), 20px);
+    padding: min(getVw(16, 1200), 16px) min(getVw(4, 1200), 4px);
+    border-bottom: 1px solid var(--c-line);
+    font-size: var(--fs-body);
+
+    @include mq(medium) {
+      grid-template-columns: 1fr;
+      gap: getVw(8);
+      padding: getVw(32) getVw(8);
+    }
+
+    dt {
+      font-weight: 700;
+      color: var(--c-indigo);
+    }
+
+    dd {
+      margin: 0;
+      color: var(--c-sumi-soft);
+      line-height: 1.9;
+    }
+  }
+}
+
+.qa {
+  display: grid;
+  gap: min(getVw(16, 1200), 16px);
+
+  @include mq(medium) {
+    gap: getVw(32);
+  }
+
+  &__item {
+    background: var(--c-white);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-md);
+    padding: min(getVw(20, 1200), 20px) min(getVw(24, 1200), 24px);
+
+    @include mq(medium) {
+      padding: getVw(40) getVw(44);
+    }
+  }
+
+  &__q {
+    font-weight: 700;
+    font-size: var(--fs-body);
+    color: var(--c-sumi);
+    margin-bottom: min(getVw(8, 1200), 8px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(16);
+    }
+  }
+
+  &__a {
+    font-size: var(--fs-body);
+    line-height: 1.9;
+    color: var(--c-sumi-soft);
+  }
+}

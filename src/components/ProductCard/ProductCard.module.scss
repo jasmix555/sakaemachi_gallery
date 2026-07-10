@@ -1,0 +1,212 @@
+@charset "UTF-8";
+@use "@/styles/mixin" as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%; // fill the grid cell so every card is the same height
+  background: var(--c-white);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    color: inherit;
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--c-washi-deep);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__badges {
+    position: absolute;
+    top: min(getVw(12, 1200), 12px);
+    left: min(getVw(12, 1200), 12px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: min(getVw(8, 1200), 8px);
+
+    @include mq(medium) {
+      top: getVw(20);
+      left: getVw(20);
+      gap: getVw(12);
+    }
+  }
+
+  &__badge {
+    font-size: min(getVw(12, 1200), 12px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: var(--c-shu);
+    padding: min(getVw(4, 1200), 4px) min(getVw(12, 1200), 12px);
+    border-radius: var(--r-xs);
+
+    @include mq(medium) {
+      font-size: getVw(24);
+      padding: getVw(8) getVw(20);
+    }
+  }
+
+  &__sold {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: min(getVw(20, 1200), 20px);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: rgba(26, 26, 26, 0.5);
+
+    @include mq(medium) {
+      font-size: getVw(36);
+    }
+  }
+
+  &__info {
+    padding: min(getVw(16, 1200), 16px) min(getVw(16, 1200), 16px) min(getVw(20, 1200), 20px);
+    display: flex;
+    flex-direction: column;
+    gap: min(getVw(8, 1200), 8px);
+    flex: 1;
+
+    @include mq(medium) {
+      padding: getVw(32) getVw(32) getVw(36);
+      gap: getVw(12);
+    }
+  }
+
+  &__cat {
+    font-size: min(getVw(12, 1200), 12px);
+    letter-spacing: 0.1em;
+    color: var(--c-indigo);
+
+    @include mq(medium) {
+      font-size: getVw(24);
+    }
+  }
+
+  &__name {
+    font-family: var(--ff-mincho);
+    font-weight: 600;
+    font-size: min(getVw(24, 1200), 24px);
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+    color: var(--c-sumi);
+    // clamp to 2 lines so every card's title block is the same height
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: calc(1.4em * 2);
+
+    @include mq(medium) {
+      font-size: getVw(36);
+    }
+  }
+
+  &__desc {
+    font-size: var(--fs-small);
+    line-height: 1.7;
+    color: var(--c-sumi-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: calc(1.7em * 2);
+  }
+
+  &__foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: min(getVw(8, 1200), 8px);
+    margin-top: auto; // pin price + stock to the bottom of the info block
+    padding-top: min(getVw(12, 1200), 12px);
+
+    @include mq(medium) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: getVw(16);
+      padding-top: getVw(24);
+    }
+  }
+
+  &__price {
+    font-family: var(--ff-mincho);
+    font-weight: 700;
+    font-size: var(--fs-price);
+    color: var(--c-sumi);
+  }
+
+  &__stock {
+    font-size: min(getVw(12, 1200), 12px);
+    font-weight: 600;
+    white-space: nowrap; // never break "在庫あり" onto two lines
+    padding: min(getVw(4, 1200), 4px) min(getVw(8, 1200), 8px);
+    border-radius: var(--r-xs);
+
+    @include mq(medium) {
+      font-size: getVw(24);
+      padding: getVw(8) getVw(16);
+    }
+
+    &--in {
+      color: var(--c-ok);
+      background: rgba(47, 125, 85, 0.1);
+    }
+
+    &--out {
+      color: var(--c-sumi-soft);
+      background: var(--c-washi-deep);
+    }
+  }
+
+  &__add {
+    min-height: var(--tap);
+    margin: 0 min(getVw(16, 1200), 16px) min(getVw(16, 1200), 16px);
+    font-size: var(--fs-btn);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: var(--c-indigo);
+    border-radius: var(--r-sm);
+    transition: background 0.2s ease;
+
+    @include mq(medium) {
+      margin: 0 getVw(32) getVw(32);
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--c-indigo-dark);
+    }
+
+    &:disabled {
+      background: var(--c-washi-deep);
+      color: var(--c-sumi-soft);
+      cursor: not-allowed;
+    }
+  }
+}

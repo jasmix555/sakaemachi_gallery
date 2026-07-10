@@ -1,0 +1,236 @@
+@charset "UTF-8";
+@use "@/styles/mixin" as *;
+
+.page {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--section-y) var(--gutter);
+  display: grid;
+  gap: min(getVw(88, 1200), 88px);
+
+  @include mq(medium) {
+    gap: getVw(96);
+  }
+}
+
+.blockTitle {
+  font-family: var(--ff-mincho);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  letter-spacing: 0.06em;
+  padding-bottom: min(getVw(16, 1200), 16px);
+  margin-bottom: min(getVw(20, 1200), 20px);
+  border-bottom: 2px solid var(--c-indigo);
+
+  @include mq(medium) {
+    padding-bottom: getVw(28);
+    margin-bottom: getVw(40);
+  }
+}
+
+/* Story */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: min(getVw(56, 1200), 56px);
+  align-items: center;
+
+  @include mq(medium) {
+    grid-template-columns: 1fr;
+    gap: getVw(56);
+  }
+
+  &__media {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-md);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__est {
+    font-size: var(--fs-small);
+    letter-spacing: 0.14em;
+    color: var(--c-shu);
+    margin-bottom: min(getVw(12, 1200), 12px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(20);
+    }
+  }
+
+  &__title {
+    font-family: var(--ff-mincho);
+    font-weight: 700;
+    font-size: var(--fs-h2);
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    margin-bottom: min(getVw(20, 1200), 20px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(36);
+    }
+  }
+
+  &__body {
+    font-size: var(--fs-body);
+    line-height: 2.1;
+    color: var(--c-sumi-soft);
+
+    & + & {
+      margin-top: min(getVw(16, 1200), 16px);
+
+      @include mq(medium) {
+        margin-top: getVw(28);
+      }
+    }
+  }
+}
+
+/* Overview */
+.overview {
+  &__list {
+    border-top: 1px solid var(--c-line);
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: min(getVw(200, 1200), 200px) 1fr;
+    gap: min(getVw(16, 1200), 16px);
+    padding: min(getVw(20, 1200), 20px) min(getVw(4, 1200), 4px);
+    border-bottom: 1px solid var(--c-line);
+    font-size: var(--fs-body);
+
+    @include mq(medium) {
+      grid-template-columns: getVw(220) 1fr;
+      gap: getVw(32);
+      padding: getVw(36) getVw(8);
+    }
+
+    dt {
+      display: flex;
+      align-items: center;
+      gap: min(getVw(12, 1200), 12px);
+      font-weight: 700;
+      color: var(--c-indigo);
+
+      @include mq(medium) {
+        gap: getVw(20);
+      }
+    }
+
+    dd {
+      margin: 0;
+      color: var(--c-sumi-soft);
+      line-height: 1.8;
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    font-size: min(getVw(16, 1200), 16px);
+    color: var(--c-shu);
+
+    @include mq(medium) {
+      font-size: getVw(32);
+    }
+  }
+
+  &__tel {
+    color: var(--c-indigo);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--c-shu);
+    }
+  }
+}
+
+/* Access */
+.access {
+  scroll-margin-top: calc(var(--header-h) + min(getVw(16, 1200), 16px));
+
+  &__map {
+    margin-bottom: min(getVw(20, 1200), 20px);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+
+    iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+
+    @include mq(medium) {
+      margin-bottom: getVw(36);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: min(getVw(12, 1200), 12px);
+
+    @include mq(medium) {
+      gap: getVw(24);
+    }
+  }
+
+  &__note {
+    display: flex;
+    align-items: flex-start;
+    gap: min(getVw(12, 1200), 12px);
+    font-size: var(--fs-body);
+    line-height: 1.9;
+    color: var(--c-sumi-soft);
+    margin-bottom: min(getVw(20, 1200), 20px);
+
+    @include mq(medium) {
+      gap: getVw(20);
+      margin-bottom: getVw(40);
+    }
+  }
+
+  &__pin {
+    flex-shrink: 0;
+    margin-top: min(getVw(4, 1200), 4px);
+    font-size: min(getVw(16, 1200), 16px);
+    color: var(--c-shu);
+
+    @include mq(medium) {
+      margin-top: getVw(12);
+      font-size: getVw(36);
+    }
+  }
+}
+
+/* Contact CTA */
+.cta {
+  background: var(--c-indigo);
+  color: #fff;
+  text-align: center;
+  padding: min(getVw(80, 1200), 80px) var(--gutter);
+
+  @include mq(medium) {
+    padding: getVw(96) var(--gutter);
+  }
+
+  &__note {
+    max-width: 40em;
+    margin: 0 auto min(getVw(24, 1200), 24px);
+    font-size: var(--fs-lead);
+    line-height: 2;
+    color: rgba(255, 255, 255, 0.9);
+
+    @include mq(medium) {
+      margin: 0 auto getVw(48);
+    }
+  }
+}

@@ -1,0 +1,77 @@
+@charset "UTF-8";
+@use "@/styles/mixin" as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(getVw(8, 1200), 8px);
+  min-height: var(--tap);
+  padding: 0 min(getVw(24, 1200), 24px);
+  font-size: var(--fs-btn);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap; // labels never wrap to a second line
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+
+  @include mq(medium) {
+    gap: getVw(16);
+    padding: 0 getVw(48);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  svg {
+    flex-shrink: 0;
+    font-size: 1.05em;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--full {
+    width: 100%;
+  }
+
+  &--primary {
+    background: var(--c-indigo);
+    color: #fff;
+    &:hover:not(:disabled) {
+      background: var(--c-indigo-dark);
+    }
+  }
+
+  &--light {
+    background: #fff;
+    color: var(--c-indigo);
+    border-color: #fff;
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.86);
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    color: var(--c-sumi);
+    border-color: var(--c-line-strong);
+    &:hover:not(:disabled) {
+      border-color: var(--c-sumi);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--c-indigo);
+    &:hover:not(:disabled) {
+      color: var(--c-shu);
+    }
+  }
+}

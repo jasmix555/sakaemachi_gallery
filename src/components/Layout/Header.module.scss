@@ -1,0 +1,243 @@
+@charset "UTF-8";
+@use "@/styles/mixin" as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(247, 244, 239, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--c-line);
+  box-shadow: var(--shadow-nav);
+}
+
+.bar {
+  height: var(--header-h);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: min(getVw(16, 1200), 16px);
+
+  @include mq(medium) {
+    gap: getVw(32);
+  }
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-right: auto;
+
+  &__name {
+    font-family: var(--ff-mincho);
+    font-weight: 700;
+    font-size: min(getVw(24, 1200), 24px);
+    letter-spacing: 0.08em;
+    color: var(--c-sumi);
+    line-height: 1.2;
+
+    @include mq(medium) {
+      font-size: getVw(40);
+    }
+  }
+
+  &__reading {
+    font-size: min(getVw(12, 1200), 12px);
+    letter-spacing: 0.24em;
+    color: var(--c-indigo);
+
+    @include mq(medium) {
+      font-size: getVw(20);
+    }
+  }
+}
+
+/* ── Desktop nav (hidden on mobile) ── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: min(getVw(28, 1200), 28px);
+
+  @include mq(medium) {
+    display: none;
+  }
+
+  &__link {
+    position: relative;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--c-sumi);
+    padding: min(getVw(8, 1200), 8px) min(getVw(4, 1200), 4px);
+    transition: color 0.2s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: 0;
+      height: 2px;
+      background: var(--c-shu);
+      transition: right 0.25s ease;
+    }
+
+    &:hover {
+      color: var(--c-shu);
+      &::after {
+        right: 0;
+      }
+    }
+  }
+}
+
+.isActive {
+  color: var(--c-shu);
+  &::after {
+    right: 0;
+  }
+}
+
+/* ── Right-side actions ── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: min(getVw(12, 1200), 12px);
+
+  @include mq(medium) {
+    gap: getVw(20);
+  }
+}
+
+.cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(getVw(48, 1200), 48px);
+  height: min(getVw(48, 1200), 48px);
+  font-size: min(getVw(20, 1200), 20px);
+  color: var(--c-sumi);
+  border-radius: var(--r-sm);
+
+  @include mq(medium) {
+    width: getVw(60);
+    height: getVw(60);
+    font-size: getVw(44);
+  }
+
+  &:hover {
+    color: var(--c-indigo);
+  }
+
+  &__count {
+    position: absolute;
+    top: min(getVw(4, 1200), 4px);
+    right: min(getVw(4, 1200), 4px);
+    box-sizing: border-box; // padding stays inside so single digits render as a circle
+    min-width: min(getVw(16, 1200), 16px);
+    height: min(getVw(16, 1200), 16px);
+    padding: 0 min(getVw(4, 1200), 4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: min(getVw(12, 1200), 12px);
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    background: var(--c-shu);
+    border-radius: 999px;
+
+    @include mq(medium) {
+      top: getVw(4);
+      right: getVw(4);
+      min-width: getVw(24);
+      height: getVw(24);
+      padding: 0 getVw(4);
+      font-size: getVw(16);
+    }
+  }
+}
+
+.orderCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(getVw(44, 1200), 44px);
+  padding: 0 min(getVw(24, 1200), 24px);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--c-indigo);
+  border-radius: var(--r-sm);
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: var(--c-indigo-dark);
+  }
+
+  @include mq(medium) {
+    display: none;
+  }
+}
+
+.burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-sumi);
+
+  @include mq(medium) {
+    display: inline-flex;
+    width: getVw(60);
+    height: getVw(60);
+    font-size: getVw(48);
+  }
+}
+
+/* ── Mobile menu ── */
+.menu {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999; // below the header bar (1000), above page content
+  background: var(--c-washi);
+  padding: getVw(24) var(--gutter) getVw(80);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+
+  &__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: getVw(16) getVw(8);
+    font-size: getVw(40);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--c-sumi);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  &__cta {
+    margin-top: getVw(48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: getVw(120);
+    font-size: var(--fs-btn);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: var(--c-indigo);
+    border-radius: var(--r-md);
+  }
+}

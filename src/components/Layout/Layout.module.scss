@@ -1,0 +1,13 @@
+@charset "UTF-8";
+@use "@/styles/mixin" as *;
+
+.main {
+  min-height: 60vh;
+  padding-top: var(--header-h);
+  padding-bottom: 0;
+
+  @include mq(medium) {
+    // room for the fixed mobile action bar
+    padding-bottom: getVw(144);
+  }
+}

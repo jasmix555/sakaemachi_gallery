@@ -1,0 +1,49 @@
+@charset "UTF-8";
+@use "@/styles/mixin" as *;
+
+.head {
+  background: var(--c-washi-deep);
+  border-bottom: 1px solid var(--c-line);
+
+  &__inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: min(getVw(48, 1200), 48px) var(--gutter);
+    text-align: center;
+
+    @include mq(medium) {
+      padding: getVw(56) var(--gutter);
+    }
+  }
+
+  &__en {
+    font-size: var(--fs-kicker);
+    letter-spacing: 0.3em;
+    color: var(--c-shu);
+    margin-bottom: min(getVw(8, 1200), 8px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(16);
+    }
+  }
+
+  &__title {
+    font-family: var(--ff-mincho);
+    font-weight: 700;
+    font-size: var(--fs-h2);
+    letter-spacing: 0.06em;
+    color: var(--c-sumi);
+  }
+
+  &__sub {
+    max-width: 46em;
+    margin: min(getVw(12, 1200), 12px) auto 0;
+    font-size: var(--fs-body);
+    line-height: 1.9;
+    color: var(--c-sumi-soft);
+
+    @include mq(medium) {
+      margin: getVw(24) auto 0;
+    }
+  }
+}

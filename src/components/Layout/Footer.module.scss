@@ -1,0 +1,120 @@
+@charset "UTF-8";
+@use "@/styles/mixin" as *;
+
+.footer {
+  background: var(--c-indigo);
+  color: rgba(255, 255, 255, 0.86);
+
+  &__inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: min(getVw(64, 1200), 64px) var(--gutter) min(getVw(32, 1200), 32px);
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: min(getVw(48, 1200), 48px);
+
+    @include mq(medium) {
+      grid-template-columns: 1fr;
+      padding: getVw(80) var(--gutter) getVw(64);
+      gap: getVw(72);
+    }
+  }
+}
+
+.brand {
+  &__name {
+    font-family: var(--ff-mincho);
+    font-size: min(getVw(24, 1200), 24px);
+    letter-spacing: 0.1em;
+    color: #fff;
+
+    @include mq(medium) {
+      font-size: getVw(48);
+    }
+  }
+
+  &__reading {
+    font-size: min(getVw(12, 1200), 12px);
+    letter-spacing: 0.24em;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: min(getVw(16, 1200), 16px);
+
+    @include mq(medium) {
+      font-size: getVw(24);
+      margin-bottom: getVw(32);
+    }
+  }
+
+  &__addr {
+    font-size: var(--fs-small);
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  &__tel {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: min(getVw(24, 1200), 24px);
+
+  @include mq(medium) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: getVw(48);
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__heading {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #fff;
+    padding-bottom: min(getVw(12, 1200), 12px);
+    margin-bottom: min(getVw(8, 1200), 8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+    @include mq(medium) {
+      padding-bottom: getVw(24);
+      margin-bottom: getVw(12);
+    }
+  }
+
+  &__link {
+    min-height: min(getVw(44, 1200), 44px);
+    display: flex;
+    align-items: center;
+    font-size: var(--fs-small);
+    color: rgba(255, 255, 255, 0.8);
+
+    @include mq(medium) {
+      min-height: getVw(88);
+    }
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+.copy {
+  text-align: center;
+  padding: min(getVw(20, 1200), 20px) var(--gutter);
+  font-size: min(getVw(12, 1200), 12px);
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+
+  @include mq(medium) {
+    padding: getVw(40) var(--gutter);
+    font-size: getVw(24);
+  }
+}

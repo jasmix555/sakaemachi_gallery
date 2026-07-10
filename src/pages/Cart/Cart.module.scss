@@ -1,0 +1,306 @@
+@charset "UTF-8";
+@use "@/styles/mixin" as *;
+
+.page {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: min(getVw(48, 1200), 48px) var(--gutter) var(--section-y);
+
+  @include mq(medium) {
+    padding: getVw(56) var(--gutter) var(--section-y);
+  }
+}
+
+.title {
+  font-family: var(--ff-mincho);
+  font-weight: 700;
+  font-size: var(--fs-h2);
+  letter-spacing: 0.06em;
+  margin-bottom: min(getVw(28, 1200), 28px);
+
+  @include mq(medium) {
+    margin-bottom: getVw(56);
+  }
+}
+
+.empty {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: min(getVw(140, 1200), 140px) var(--gutter);
+  text-align: center;
+
+  @include mq(medium) {
+    padding: getVw(128) var(--gutter);
+  }
+
+  &__title {
+    font-family: var(--ff-mincho);
+    font-size: var(--fs-h3);
+    margin-bottom: min(getVw(12, 1200), 12px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(20);
+    }
+  }
+
+  &__sub {
+    font-size: var(--fs-body);
+    color: var(--c-sumi-soft);
+    margin-bottom: min(getVw(28, 1200), 28px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(56);
+    }
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr min(getVw(340, 1200), 340px);
+  gap: min(getVw(48, 1200), 48px);
+  align-items: start;
+
+  @include mq(medium) {
+    grid-template-columns: 1fr;
+    gap: getVw(64);
+  }
+}
+
+.lines {
+  border-top: 1px solid var(--c-line);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: min(getVw(120, 1200), 120px) 1fr auto;
+  gap: min(getVw(20, 1200), 20px);
+  align-items: center;
+  padding: min(getVw(20, 1200), 20px) 0;
+  border-bottom: 1px solid var(--c-line);
+
+  @include mq(medium) {
+    // image + name/price on top, controls on their own full-width row below
+    grid-template-columns: getVw(180) 1fr;
+    grid-template-areas:
+      "media body"
+      "controls controls";
+    column-gap: getVw(32);
+    row-gap: getVw(32);
+    align-items: start;
+    padding: getVw(40) 0;
+  }
+
+  &__media {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--r-sm);
+    overflow: hidden;
+    background: var(--c-washi-deep);
+
+    @include mq(medium) {
+      grid-area: media;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: min(getVw(8, 1200), 8px);
+
+    @include mq(medium) {
+      grid-area: body;
+      gap: getVw(16);
+    }
+  }
+
+  &__name {
+    font-family: var(--ff-mincho);
+    font-weight: 600;
+    font-size: var(--fs-body);
+    line-height: 1.4;
+    color: var(--c-sumi);
+
+    &:hover {
+      color: var(--c-shu);
+    }
+  }
+
+  &__total {
+    font-family: var(--ff-mincho);
+    font-weight: 700;
+    font-size: var(--fs-lead);
+    color: var(--c-sumi);
+    white-space: nowrap;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: min(getVw(16, 1200), 16px);
+
+    @include mq(medium) {
+      grid-area: controls;
+      justify-content: space-between;
+      gap: getVw(24);
+    }
+  }
+
+  &__remove {
+    display: inline-flex;
+    align-items: center;
+    gap: min(getVw(8, 1200), 8px);
+    font-size: var(--fs-small);
+    color: var(--c-sumi-soft);
+    white-space: nowrap; // keep "削除" on one line
+
+    @include mq(medium) {
+      gap: getVw(12);
+    }
+
+    &:hover {
+      color: var(--c-shu);
+    }
+  }
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+
+  &__btn {
+    width: min(getVw(48, 1200), 48px);
+    height: min(getVw(48, 1200), 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-body);
+    line-height: 1;
+    color: var(--c-sumi);
+    background: var(--c-white);
+
+    @include mq(medium) {
+      width: getVw(96);
+      height: getVw(96);
+    }
+
+    &:hover {
+      background: var(--c-washi-deep);
+    }
+  }
+
+  &__num {
+    min-width: min(getVw(40, 1200), 40px);
+    text-align: center;
+    font-size: var(--fs-body);
+    font-weight: 700;
+
+    @include mq(medium) {
+      min-width: getVw(80);
+    }
+  }
+}
+
+/* Summary */
+.summary {
+  background: var(--c-white);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  padding: min(getVw(24, 1200), 24px);
+  position: sticky;
+  top: calc(var(--header-h) + min(getVw(20, 1200), 20px));
+
+  @include mq(medium) {
+    position: static;
+    padding: getVw(48);
+  }
+
+  &__title {
+    font-family: var(--ff-mincho);
+    font-size: var(--fs-h3);
+    margin-bottom: min(getVw(20, 1200), 20px);
+
+    @include mq(medium) {
+      margin-bottom: getVw(36);
+    }
+  }
+
+  &__rows {
+    display: grid;
+    gap: min(getVw(12, 1200), 12px);
+    padding-bottom: min(getVw(16, 1200), 16px);
+    border-bottom: 1px solid var(--c-line);
+
+    @include mq(medium) {
+      gap: getVw(24);
+      padding-bottom: getVw(32);
+    }
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--fs-body);
+    }
+
+    dt {
+      color: var(--c-sumi-soft);
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+
+  &__note {
+    font-size: var(--fs-small);
+    color: var(--c-shu);
+    margin: min(getVw(12, 1200), 12px) 0 0;
+
+    @include mq(medium) {
+      margin: getVw(24) 0 0;
+    }
+  }
+
+  &__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: min(getVw(16, 1200), 16px) 0 min(getVw(20, 1200), 20px);
+    font-size: var(--fs-body);
+    font-weight: 700;
+
+    @include mq(medium) {
+      margin: getVw(32) 0 getVw(40);
+    }
+  }
+
+  &__totalVal {
+    font-family: var(--ff-mincho);
+    font-size: var(--fs-price);
+    color: var(--c-shu);
+  }
+
+  &__cont {
+    display: block;
+    text-align: center;
+    margin-top: min(getVw(16, 1200), 16px);
+    font-size: var(--fs-small);
+    color: var(--c-indigo);
+
+    @include mq(medium) {
+      margin-top: getVw(28);
+    }
+
+    &:hover {
+      color: var(--c-shu);
+    }
+  }
+}

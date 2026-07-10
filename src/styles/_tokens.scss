@@ -1,0 +1,97 @@
+@charset "UTF-8";
+@use "mixin" as *;
+
+/* ============================================================================
+   Design Tokens — single source of truth.
+   Desktop-first, vw-based. PC base = min(getVw(px,1200), px); SP overrides in
+   mq(medium) = getVw(px*2, 750) so a ~375px phone lands on the old min.
+   Rebranding = change these values.
+============================================================================ */
+
+:root {
+  /* ── Color ── */
+  --c-washi: #f7f4ef; /* paper background */
+  --c-washi-deep: #efe9df; /* recessed panels */
+  --c-sumi: #1a1a1a; /* primary ink */
+  --c-sumi-soft: #3a352e; /* secondary text — kept dark for contrast */
+  --c-indigo: #243447; /* 藍 — trust / primary actions */
+  --c-indigo-dark: #1a2733;
+  --c-shu: #b54a32; /* 朱 — accents / prices / sale */
+  --c-shu-dark: #9a3d29;
+  --c-gold: #a8905b;
+  --c-ok: #2f7d55; /* availability: in stock */
+  --c-line: rgba(26, 26, 26, 0.16);
+  --c-line-strong: rgba(26, 26, 26, 0.3);
+  --c-white: #ffffff;
+
+  /* ── Typography ── */
+  --ff-mincho: "Shippori Mincho", "Yu Mincho", serif;
+  --ff-sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+
+  /* Type scale — PC comp 1200: scales down below 1200, frozen at px above 1200 */
+  --fs-display: min(#{getVw(72, 1200)}, 72px);
+  --fs-h2: min(#{getVw(48, 1200)}, 48px);
+  --fs-h3: min(#{getVw(28, 1200)}, 28px);
+  --fs-lead: min(#{getVw(24, 1200)}, 24px);
+  --fs-body: min(#{getVw(20, 1200)}, 20px);
+  --fs-small: min(#{getVw(16, 1200)}, 16px);
+  --fs-kicker: min(#{getVw(12, 1200)}, 12px);
+  --fs-btn: min(#{getVw(20, 1200)}, 20px);
+  --fs-price: min(#{getVw(28, 1200)}, 28px);
+
+  /* ── Layout rhythm ── */
+  --container: 1280px;
+  --container-wide: 1440px;
+  --container-narrow: 780px;
+  --gutter: min(#{getVw(64, 1200)}, 64px);
+  --section-y: min(#{getVw(112, 1200)}, 112px);
+  --header-h: min(#{getVw(88, 1200)}, 88px);
+
+  /* ── Sizing ── */
+  --tap: 52px; /* minimum touch target */
+  --r-xs: 4px; /* badges / tags / pills */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+
+  /* ── Shadow ── */
+  --shadow-soft: 0 2px 6px rgba(26, 26, 26, 0.06), 0 10px 30px rgba(26, 26, 26, 0.08);
+  --shadow-card: 0 3px 10px rgba(26, 26, 26, 0.08), 0 18px 44px rgba(26, 26, 26, 0.12);
+  --shadow-nav: 0 2px 12px rgba(26, 26, 26, 0.1);
+}
+
+/* ── SP overrides (≤750px): 750 comp, pure getVw ── */
+@include mq(medium) {
+  :root {
+    --fs-display: #{getVw(72, 750)};
+    --fs-h2: #{getVw(56, 750)};
+    --fs-h3: #{getVw(44, 750)};
+    --fs-lead: #{getVw(40, 750)};
+    --fs-body: #{getVw(36, 750)};
+    --fs-small: #{getVw(32, 750)};
+    --fs-kicker: #{getVw(24, 750)};
+    --fs-btn: #{getVw(32, 750)};
+    --fs-price: #{getVw(44, 750)};
+
+    --gutter: #{getVw(40, 750)};
+    --section-y: #{getVw(112, 750)};
+    --header-h: #{getVw(104, 750)};
+  }
+}
+
+/* ── Body base ── */
+body {
+  font-family: var(--ff-sans);
+  background: var(--c-washi);
+  color: var(--c-sumi);
+  font-size: var(--fs-body);
+  line-height: 1.85;
+  font-feature-settings: "palt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Anchor scroll offset for the fixed header */
+:target {
+  scroll-margin-top: calc(var(--header-h) + min(#{getVw(12, 1200)}, 12px));
+}

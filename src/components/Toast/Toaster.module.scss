@@ -1,0 +1,106 @@
+@charset "UTF-8";
+@use "@/styles/mixin" as *;
+
+.wrap {
+  position: fixed;
+  z-index: 1300;
+  left: auto;
+  right: min(getVw(24, 1200), 24px);
+  bottom: min(getVw(24, 1200), 24px);
+  transform: none;
+  width: min(92vw, 400px);
+  display: flex;
+  flex-direction: column;
+  gap: min(getVw(12, 1200), 12px);
+  pointer-events: none;
+
+  @include mq(medium) {
+    left: 50%;
+    transform: translateX(-50%);
+    right: getVw(48);
+    bottom: getVw(168); // clear the mobile bottom bar
+    gap: getVw(20);
+  }
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: min(getVw(12, 1200), 12px);
+  padding: min(getVw(16, 1200), 16px) min(getVw(16, 1200), 16px) min(getVw(16, 1200), 16px) min(getVw(16, 1200), 16px);
+  background: var(--c-white);
+  border: 1px solid var(--c-line);
+  border-left: 4px solid var(--c-ok);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-float);
+
+  @include mq(medium) {
+    gap: getVw(24);
+    padding: getVw(28) getVw(28) getVw(28) getVw(32);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    font-size: min(getVw(24, 1200), 24px);
+    color: var(--c-ok);
+    margin-top: 2px;
+
+    @include mq(medium) {
+      font-size: getVw(44);
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: var(--fs-body);
+    font-weight: 700;
+    color: var(--c-sumi);
+  }
+
+  &__sub {
+    font-size: var(--fs-small);
+    color: var(--c-sumi-soft);
+    margin: 2px 0 min(getVw(8, 1200), 8px);
+    overflow: hidden;
+
+    @include mq(medium) {
+      margin: 2px 0 getVw(12);
+    }
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__link {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: var(--c-indigo);
+
+    &:hover {
+      color: var(--c-shu);
+    }
+  }
+
+  &__close {
+    flex-shrink: 0;
+    width: min(getVw(32, 1200), 32px);
+    height: min(getVw(32, 1200), 32px);
+    font-size: min(getVw(20, 1200), 20px);
+    color: var(--c-sumi-soft);
+
+    @include mq(medium) {
+      width: getVw(64);
+      height: getVw(64);
+      font-size: getVw(40);
+    }
+
+    &:hover {
+      color: var(--c-sumi);
+    }
+  }
+}
