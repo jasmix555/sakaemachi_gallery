@@ -5,7 +5,7 @@ import path from "path";
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: "/sakaemachi_gallery/", // subfolder the dist is deployed under
+  base: "/archive/sakaemachi_gallery/", // subfolder the dist is deployed under
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] })
